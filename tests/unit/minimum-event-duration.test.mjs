@@ -8,7 +8,7 @@ globalThis.Module = {
   },
 }
 
-await import('../../MMM-CalendarExt3Journal.js')
+await import('../../MMM-CalendarExt3Journal-BODK.js')
 
 function regularize(events, eventMinDuration = 30) {
   const instance = {

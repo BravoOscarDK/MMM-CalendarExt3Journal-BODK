@@ -1,60 +1,70 @@
 const config = {
-  address: "0.0.0.0",
-  ipWhitelist: [],
-  logLevel: ["INFO", "LOG", "WARN", "ERROR", "DEBUG"],
-  language: "de",
-  locale: "de-DE",
+  address: "localhost",
+  port: 8080,
+  ipWhitelist: ["127.0.0.1", "::1", "::ffff:127.0.0.1"],
+  language: "en",
   timeFormat: 24,
   units: "metric",
   modules: [
-    {
-      module: "clock",
-      position: "top_left",
-      config: {
-        displaySeconds: false,
-        showDate: true
-      }
+  {
+    module: "calendar",
+    config: {
+      broadcastEvents: true,
+      broadcastPastEvents: true,
+      maximumEntries: 1000,
+      maximumNumberOfDays: 21,
+      calendars: [{
+        name: "Demo",
+        url: "http://localhost:8080/modules/MMM-CalendarExt3Journal-BODK/demo-calendar.ics",
+        symbol: "calendar",
+        color: "#68b5ff",
+      }],
     },
-    {
-      module: "calendar",
-      position: "top_left",
-      header: "Calendar",
-      config: {
-        broadcastPastEvents: true,
-        calendars: [
-          {
-            name: "Demo",
-            url: "http://localhost:8080/modules/MMM-CalendarExt3Journal/demo-calendar.ics",
-            symbol: "calendar",
-            color: "#4285f4"
-          },
-          {
-            name: "Overlapping",
-            url: "http://localhost:8080/modules/MMM-CalendarExt3Journal/demo-calendar-overlap.ics",
-            symbol: "users",
-            color: "#ea4335"
-          }
-        ]
-      }
+  },
+  {
+    module: "MMM-CalendarExt3Journal-BODK",
+    position: "bottom_bar",
+    header: "This week",
+    config: {
+      instanceId: "this_week",
+      language: "en",
+      locale: "en-GB",
+      firstDayOfWeek: 1,
+      minimalDaysOfNewYear: 4,
+      weekends: [6, 0],
+      staticWeek: true,
+      weekOffset: 0,
+      staticTime: true,
+      beginHour: 7,
+      hourLength: 16,
+      height: "400px",
+      width: "100%",
+      refreshInterval: 60 * 1000,
+      calendarSet: [],
     },
-    {
-      module: "MMM-CalendarExt3Journal",
-      position: "bottom_bar",
-      header: "Journal View",
-      config: {
-        locale: "de-DE",
-        maxLaneThreshold: 3,
-        days: 5,
-        beginHour: 7,
-        hourLength: 12,
-        height: "600px",
-        calendarSet: []
-      }
-    }
-  ]
+  },
+  {
+    module: "MMM-CalendarExt3Journal-BODK",
+    position: "bottom_bar",
+    header: "Next week",
+    config: {
+      instanceId: "next_week",
+      language: "en",
+      locale: "en-GB",
+      firstDayOfWeek: 1,
+      minimalDaysOfNewYear: 4,
+      weekends: [6, 0],
+      staticWeek: true,
+      weekOffset: 1,
+      staticTime: true,
+      beginHour: 7,
+      hourLength: 16,
+      height: "400px",
+      width: "100%",
+      refreshInterval: 60 * 1000,
+      calendarSet: [],
+    },
+  },
+  ],
 }
-
-/*************** DO NOT EDIT THE LINE BELOW ***************/
-if (typeof module !== "undefined") {
-  module.exports = config
-}
+if (typeof module !== "undefined") module.exports = config

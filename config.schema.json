@@ -11,11 +11,17 @@
       "description": "CSS width of the module"
     },
     "instanceId": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "Unique identifier for a module instance"
     },
     "locale": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "Locale used for date and time formatting"
     },
     "staticWeek": {
@@ -88,8 +94,13 @@
       "description": "Reserved animation callback or value"
     },
     "calendarSet": {
-      "type": ["array", "null"],
-      "items": { "type": "string" },
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      },
       "description": "Calendar names to display; null or an empty array includes all calendars"
     },
     "eventFilter": {
@@ -123,13 +134,19 @@
       "description": "Incoming notification containing calendar events"
     },
     "firstDayOfWeek": {
-      "type": ["integer", "null"],
+      "type": [
+        "integer",
+        "null"
+      ],
       "minimum": 0,
       "maximum": 6,
       "description": "First weekday, where Sunday is 0"
     },
     "minimalDaysOfNewYear": {
-      "type": ["integer", "null"],
+      "type": [
+        "integer",
+        "null"
+      ],
       "minimum": 1,
       "maximum": 7,
       "description": "Minimum days required in the first week of a year"
@@ -146,6 +163,16 @@
     "useIconify": {
       "type": "boolean",
       "description": "Use Iconify symbols instead of Font Awesome symbols"
+    },
+    "weekOffset": {
+      "type": "integer",
+      "default": 0,
+      "description": "Week offset when staticWeek is true: 0 current, 1 next, -1 previous."
+    },
+    "language": {
+      "type": "string",
+      "default": "en",
+      "description": "Date language: en or da; regional variants supported. Explicit locale takes precedence."
     }
   }
 }

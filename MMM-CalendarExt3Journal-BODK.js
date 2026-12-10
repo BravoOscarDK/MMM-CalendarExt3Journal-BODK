@@ -1,11 +1,13 @@
-Module.register('MMM-CalendarExt3Journal', {
+Module.register('MMM-CalendarExt3Journal-BODK', {
   requiresVersion: '2.36.0',
   defaults: {
+    language: 'en',
     height: '800px',
     width: '100%',
     instanceId: null,
     locale: null,
     staticWeek: false,
+    weekOffset: 0,
     dayIndex: 0,
     days: 3,
     staticTime: true,
@@ -51,7 +53,7 @@ Module.register('MMM-CalendarExt3Journal', {
 
 
   getStyles: function () {
-    return ['MMM-CalendarExt3Journal.css']
+    return ['MMM-CalendarExt3Journal-BODK.css']
   },
 
   socketNotificationReceived: function (notification, payload) {
@@ -86,7 +88,7 @@ Module.register('MMM-CalendarExt3Journal', {
     this.timer = null
     this._suspended = false
     this._stopped = false
-    this.config.locale = Intl.getCanonicalLocales(this.config.locale ?? globalThis.config?.language)?.[0] ?? 'en-US'
+    this.config.locale = this.resolveLocale(this.config)
     this.config.instanceId = this.config?.instanceId ?? this.identifier
     this.config.hourLength = Math.ceil((this.config.hourLength <= 1) ? 6 : this.config.hourLength)
     this.normalizeLayoutConfig(this.config)
@@ -219,6 +221,16 @@ Module.register('MMM-CalendarExt3Journal', {
     }
   },
 
+  resolveLocale: function (options) {
+    const language = String(options.language ?? 'en').toLowerCase().split('-')[0]
+    const fallback = language === 'da' ? 'da-DK' : 'en-GB'
+    try {
+      return Intl.getCanonicalLocales(options.locale || fallback)[0] || fallback
+    } catch {
+      return fallback
+    }
+  },
+
   getDom: function () {
     let dom = document.createElement('div')
     dom.classList.add('bodice', 'CX3J_' + this.activeConfig.instanceId, 'CX3J')
@@ -239,6 +251,10 @@ Module.register('MMM-CalendarExt3Journal', {
     let startDay = (staticWeek)
       ? getBeginOfWeek(today, options)
       : new Date(today.getFullYear(), today.getMonth(), today.getDate() + dayIndex)
+    // Shift a fixed week by the configured number of weeks.
+    if (staticWeek) {
+      startDay.setDate(startDay.getDate() + 7 * (Number(options.weekOffset) || 0))
+    }
     let startHour = new Date(
       startDay.getFullYear(),
       startDay.getMonth(),

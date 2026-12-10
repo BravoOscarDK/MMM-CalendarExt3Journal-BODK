@@ -1,0 +1,63 @@
+// Paste these entries into the modules array in config/config.js.
+// Replace the demo calendar URL with your own ICS URL.
+module.exports = [
+  {
+    module: "calendar",
+    config: {
+      broadcastEvents: true,
+      broadcastPastEvents: true,
+      maximumEntries: 1000,
+      maximumNumberOfDays: 21,
+      calendars: [{
+        name: "Demo",
+        url: "http://localhost:8080/modules/MMM-CalendarExt3Journal-BODK/demo-calendar.ics",
+        symbol: "calendar",
+        color: "#68b5ff",
+      }],
+    },
+  },
+  {
+    module: "MMM-CalendarExt3Journal-BODK",
+    position: "bottom_bar",
+    header: "This week",
+    config: {
+      instanceId: "this_week",
+      language: "en",
+      locale: "en-GB",
+      firstDayOfWeek: 1,
+      minimalDaysOfNewYear: 4,
+      weekends: [6, 0],
+      staticWeek: true,
+      weekOffset: 0,
+      staticTime: true,
+      beginHour: 7,
+      hourLength: 16,
+      height: "400px",
+      width: "100%",
+      refreshInterval: 60 * 1000,
+      calendarSet: [],
+    },
+  },
+  {
+    module: "MMM-CalendarExt3Journal-BODK",
+    position: "bottom_bar",
+    header: "Next week",
+    config: {
+      instanceId: "next_week",
+      language: "en",
+      locale: "en-GB",
+      firstDayOfWeek: 1,
+      minimalDaysOfNewYear: 4,
+      weekends: [6, 0],
+      staticWeek: true,
+      weekOffset: 1,
+      staticTime: true,
+      beginHour: 7,
+      hourLength: 16,
+      height: "400px",
+      width: "100%",
+      refreshInterval: 60 * 1000,
+      calendarSet: [],
+    },
+  },
+]

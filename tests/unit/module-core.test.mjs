@@ -18,7 +18,7 @@ global.Module = {
   },
 }
 
-require('../../MMM-CalendarExt3Journal.js')
+require('../../MMM-CalendarExt3Journal-BODK.js')
 
 const moduleDef = registeredModule
 
