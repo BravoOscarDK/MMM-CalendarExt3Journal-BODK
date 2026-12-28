@@ -140,3 +140,5 @@ CLAUDE.md
 .claude/
 .vscode/
 .idea/
+# Legacy checkout from installations before the library was bundled
+/CX3_Shared/

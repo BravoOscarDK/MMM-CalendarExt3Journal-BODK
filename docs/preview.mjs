@@ -1,5 +1,5 @@
 /* global window, document */
-import * as library from '../CX3_Shared/CX3_shared.js'
+import * as library from '../lib/calendar.mjs'
 
 // Freeze only this standalone demo; the installed module uses the real clock.
 const RealDate = Date

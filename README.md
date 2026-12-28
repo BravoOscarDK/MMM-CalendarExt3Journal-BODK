@@ -2,7 +2,7 @@
 
 ## Description
 
-A MagicMirror² calendar journal showing this week and next week in two independent instances. Based on [MMM-CalendarExt3Journal by MMRIZE](https://github.com/MMRIZE/MMM-CalendarExt3Journal), with a configurable week offset and English/Danish date formatting.
+A MagicMirror² calendar journal showing this week and next week in two independent instances with a configurable week offset and English/Danish date formatting.
 
 ![Two-week journal with fictional events](docs/images/example.png)
 
@@ -12,7 +12,7 @@ The image uses the module's renderer with fictional appointments and a fixed dem
 
 - MagicMirror² 2.36.0 or newer.
 - Node.js 22.14.0 or newer, supported by your MagicMirror² release.
-- Git and npm. Installation downloads the pinned CX3_Shared Git submodule.
+- Git and npm. The calendar renderer and optional Iconify script are included in this repository.
 - The standard calendar module, configured to broadcast events from your ICS calendars.
 
 ## Installation
@@ -136,11 +136,13 @@ git pull --ff-only
 npm install
 ```
 
-Restart MagicMirror². To repair a missing shared library, run `git submodule update --init --recursive` from the module directory.
+Restart MagicMirror².
 
 When migrating from the original module, change both configuration entries to `module: "MMM-CalendarExt3Journal-BODK"` and install this repository in its own matching directory. Existing event callbacks and calendar source configuration can be reused.
 
 ## Troubleshooting
+
+The optional `useIconify` setting defaults to `false`. When enabled, the local script can request icon data from the Iconify API.
 
 - Empty next week: verify future ICS events, calendar fetch limits and matching calendar names. `calendarSet: []` includes all sources.
 - Both instances show this week: use the BODK module name in both entries and set `staticWeek: true`, with offsets 0 and 1.
@@ -162,4 +164,10 @@ See [CHANGELOG.md](CHANGELOG.md) for upstream history and BODK changes.
 
 ## License
 
-MIT; see [LICENSE.md](LICENSE.md). Original module by Seongnoh Yi (MMRIZE); BODK adaptations by BravoOscarDK. The pinned [CX3_Shared](https://github.com/MMRIZE/CX3_Shared) submodule retains its own MIT license and attribution.
+MIT. See [LICENSE.md](LICENSE.md).
+
+## Credits
+
+Seongnoh Yi (MMRIZE) created [MMM-CalendarExt3Journal](https://github.com/MMRIZE/MMM-CalendarExt3Journal). BravoOscarDK adapted it for BODK. The editable [calendar library](lib/calendar.mjs) is based on [CX3_Shared v1.2.3](https://github.com/MMRIZE/CX3_Shared/tree/v1.2.3) and retains its [MIT license](lib/LICENSE.md).
+
+[Iconify Icon 3.0.3](lib/iconify/iconify-icon.js) by Vjacheslav Trushkin is bundled under the [MIT license](lib/iconify/license.txt).

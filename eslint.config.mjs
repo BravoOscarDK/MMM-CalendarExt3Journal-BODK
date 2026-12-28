@@ -5,8 +5,9 @@ import { defineConfig } from 'eslint/config'
 import globals from 'globals'
 
 export default defineConfig([
+  { files: ['lib/calendar.mjs'], languageOptions: { globals: globals.browser } },
   {
-    ignores: ['CX3_Shared/**'],
+    ignores: ['.tools/**', 'CX3_Shared/**', 'lib/iconify/**'],
   },
   {
     files: ['**/*.css'],

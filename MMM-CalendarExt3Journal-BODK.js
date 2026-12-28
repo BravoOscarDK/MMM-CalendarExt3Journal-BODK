@@ -131,7 +131,7 @@ Module.register('MMM-CalendarExt3Journal-BODK', {
 
   async initialize({ _domCreated, _firstData, _functionsRestored }) {
     try {
-      this.library = await import(new URL(this.file('CX3_Shared/CX3_shared.js'), document.baseURI).href)
+      this.library = await import(new URL(this.file('lib/calendar.mjs'), document.baseURI).href)
       if (this.config.useIconify) this.library.prepareIconify()
 
       const [, { payload, sender }] = await Promise.all([_domCreated, _firstData, _functionsRestored])
