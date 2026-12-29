@@ -100,6 +100,12 @@ The same configuration is available in [config.example.js](config.example.js). [
 
 | Option | Default | Description |
 | --- | --- | --- |
+| `showTitle` | `true` | Show the event title. |
+| `showTime` | `true` | Show event times. Disable to hide both start and end times. |
+| `showEndTime` | `true` | Include the end time when times are shown. |
+| `showDescription` | `true` | Show the description in timed event blocks. |
+| `showLocation` | `true` | Show the location in timed event blocks. |
+| `useSymbol` | `true` | Show calendar symbols. |
 | `staticWeek` | `false` | Show a whole calendar week when true; ignores `days` and `dayIndex`. |
 | `weekOffset` | `0` | Whole weeks relative to the current week: 0 current, 1 next, -1 previous. Used only with `staticWeek: true`. |
 | `instanceId` | automatic | Use a unique value for each journal instance. |
@@ -116,6 +122,10 @@ The same configuration is available in [config.example.js](config.example.js). [
 Set `maximumNumberOfDays: 21` and a sufficiently large `maximumEntries` in the calendar source so both weeks are fetched. Dense calendars may need more than 1000 entries. `broadcastPastEvents: true` is needed for earlier days of this week. A journal refresh does not fetch calendar data; the calendar module controls fetching. Previous-week views also require historical events to be available from the source.
 
 See [advanced configuration](docs/advanced.md) for all inherited display options, filtering, callbacks and CSS customization. The instances share the screen width and stack vertically in bottom_bar; allow space for two 400px grids plus headers.
+
+### Title and time only
+
+Set `showDescription: false`, `showLocation: false` and `useSymbol: false` in each journal config. Set `showEndTime: false` for the start time alone. These settings affect labels only. Event position and duration stay unchanged. All-day entries still omit times and the compact top row still omits descriptions and locations.
 
 ## Language
 

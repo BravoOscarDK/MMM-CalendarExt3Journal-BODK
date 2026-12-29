@@ -115,6 +115,31 @@
     "preProcessor": {
       "description": "Callback that adjusts or rejects raw calendar event data"
     },
+    "showTitle": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the event title."
+    },
+    "showTime": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show event times. Disable to hide both start and end times."
+    },
+    "showEndTime": {
+      "type": "boolean",
+      "default": true,
+      "description": "Include the end time when times are shown."
+    },
+    "showDescription": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the description in timed event blocks."
+    },
+    "showLocation": {
+      "type": "boolean",
+      "default": true,
+      "description": "Show the location in timed event blocks."
+    },
     "useSymbol": {
       "type": "boolean",
       "description": "Display calendar event symbols"

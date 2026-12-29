@@ -36,6 +36,13 @@ module.exports = [
       width: "100%",
       refreshInterval: 60 * 1000,
       calendarSet: [],
+      // Compact view with title and time range only.
+      showTitle: true,
+      showTime: true,
+      showEndTime: true,
+      showDescription: false,
+      showLocation: false,
+      useSymbol: false,
     },
   },
   {
@@ -58,6 +65,13 @@ module.exports = [
       width: "100%",
       refreshInterval: 60 * 1000,
       calendarSet: [],
+      // Compact view with title and time range only.
+      showTitle: true,
+      showTime: true,
+      showEndTime: true,
+      showDescription: false,
+      showLocation: false,
+      useSymbol: false,
     },
   },
 ]
