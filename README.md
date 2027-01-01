@@ -2,6 +2,8 @@
 
 ## Description
 
+BravoOscarDK maintains this independent BODK edition.
+
 A MagicMirror² calendar journal showing this week and next week in two independent instances with a configurable week offset and English/Danish date formatting.
 
 ![Two-week journal with fictional events](docs/images/example.png)
@@ -176,8 +178,6 @@ See [CHANGELOG.md](CHANGELOG.md) for upstream history and BODK changes.
 
 MIT. See [LICENSE.md](LICENSE.md).
 
-## Credits
-
-Seongnoh Yi (MMRIZE) created [MMM-CalendarExt3Journal](https://github.com/MMRIZE/MMM-CalendarExt3Journal). BravoOscarDK adapted it for BODK. The editable [calendar library](lib/calendar.mjs) is based on [CX3_Shared v1.2.3](https://github.com/MMRIZE/CX3_Shared/tree/v1.2.3) and retains its [MIT license](lib/LICENSE.md).
+Seongnoh Yi (MMRIZE) created [MMM-CalendarExt3Journal](https://github.com/MMRIZE/MMM-CalendarExt3Journal). The editable [calendar library](lib/calendar.mjs) is based on [CX3_Shared v1.2.3](https://github.com/MMRIZE/CX3_Shared/tree/v1.2.3) and retains its [MIT license](lib/LICENSE.md).
 
 [Iconify Icon 3.0.3](lib/iconify/iconify-icon.js) by Vjacheslav Trushkin is bundled under the [MIT license](lib/iconify/license.txt).

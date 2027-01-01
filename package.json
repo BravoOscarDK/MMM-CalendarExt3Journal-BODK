@@ -25,7 +25,7 @@
     "CalendarExt3",
     "CX3"
   ],
-  "author": "eouia0819@gmail.com",
+  "author": "BravoOscarDK",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/BravoOscarDK/MMM-CalendarExt3Journal-BODK/issues"
@@ -39,9 +39,6 @@
     "eslint": "^10.16.0",
     "globals": "^17.15.0"
   },
-  "contributors": [
-    "BravoOscarDK"
-  ],
   "engines": {
     "node": ">=22.14.0"
   }

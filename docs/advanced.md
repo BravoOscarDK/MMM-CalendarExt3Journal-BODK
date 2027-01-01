@@ -1,6 +1,6 @@
 # Advanced configuration
 
-Inherited event callbacks, styling and notifications from MMRIZE.
+Configure event callbacks, styling and notifications for the BODK edition.
 
 ## Config details
 
